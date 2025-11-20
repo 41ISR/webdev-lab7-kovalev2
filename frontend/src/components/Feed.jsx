@@ -1,19 +1,12 @@
 import { useEffect, useState } from "react"
 import { api } from "../api/api"
 import MessageCard from "./MessageCard"
+import useMessageStore from "../store/useMessageStore"
 
 const Feed = ({ title = "Сообщения" }) => {
-    const [messages, setMessages] = useState([])
+    const {messages, getMessages} = useMessageStore()
     useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const data = await api.getMessages()
-                setMessages(data)
-            } catch (error) {
-                console.error(error)
-            }
-        }
-        fetchData()
+        getMessages()
     }, [])
 
     return (
