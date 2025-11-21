@@ -1,9 +1,12 @@
 import { api } from "../api/api"
+import useMessageStore from "../store/useMessageStore"
 import Button from "./Button"
 import TextArea from "./TextArea"
 
 const MessageField = () => {
-    const handkeSumbit = async (e) => {
+        const {getMessages} = useMessageStore()
+
+    const handleSumbit = async (e) => {
         e.preventDefault()
         const message = {content: e.target.content.value}
 
@@ -18,7 +21,7 @@ const MessageField = () => {
         <div className="container">
             <div className="create-message-card">
                 <h2 className="create-message-title">Создать сообщение</h2>
-                <form onSubmit={handkeSumbit} className="create-message-form">
+                <form onSubmit={handleSumbit} className="create-message-form">
                     <TextArea name="content" placeholder="Поделитесь мнением..." />
                     <Button>Отправить</Button>
                 </form>

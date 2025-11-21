@@ -5,8 +5,14 @@ import useMessageStore from "../store/useMessageStore"
 
 const Feed = ({ title = "Сообщения" }) => {
     const {messages, getMessages} = useMessageStore()
+    const [timerId, stTimerId] = useState(undefined)
     useEffect(() => {
         getMessages()
+        setTimeId(setinterval(()=>{
+            getMessages()
+        }, 5000))
+
+        return () => {clearInterval(timerId)}
     }, [])
 
     return (
